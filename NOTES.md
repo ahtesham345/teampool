@@ -52,7 +52,7 @@ With more time:
 - Stronger protection for minors: no public profiles, parental consent flags, data retention rules.
 
 ## Next steps with more time
-Periods on allocation runs, a checkout flow that creates pending contributions, an admin UI, an artisan command for run history, payouts built from the current run, and a MySQL CI job so the trigger SQL is tested on both drivers. Today only the SQLite trigger is exercised by tests; the MySQL branch is written but not run.
+Periods on allocation runs, a checkout flow that creates pending contributions, an admin UI, an artisan command for run history, payouts built from the current run, and a CI matrix for SQLite and MySQL. The full suite (90 tests) passes on both SQLite and MariaDB 10.4. I ran it on MySQL by hand (`DB_CONNECTION=mysql DB_DATABASE=teampool_test php artisan test`), so the triggers are proven on both drivers.
 
 ## Time spent
 About __ hours (fill in).

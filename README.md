@@ -15,6 +15,8 @@ php artisan migrate --seed
 php artisan test
 ```
 
+**MySQL instead of SQLite:** create a database, set `DB_CONNECTION=mysql` and `DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD` in `.env`, then run `php artisan migrate --seed`. The tests use in-memory SQLite (phpunit.xml) by default. To run them on MySQL, point them at a separate, empty database, because the tests wipe it: `DB_CONNECTION=mysql DB_DATABASE=teampool_test php artisan test`.
+
 To use the UI:
 
 ```bash
@@ -50,4 +52,13 @@ BODY='{"id":"evt_1","type":"payment.succeeded","created":1765400000,"data":{"con
 SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" -hex | sed 's/^.* //')
 curl -i -X POST http://127.0.0.1:8000/webhooks/payments -H "Content-Type: application/json" -H "X-Signature: $SIG" -d "$BODY"
 php artisan queue:work --stop-when-empty
+```
+
+Windows PowerShell:
+
+```powershell
+$body='{"id":"evt_1","type":"payment.succeeded","created":1765400000,"data":{"contribution_id":"c_demo_3","amount_cents":1500}}'
+$h=New-Object Security.Cryptography.HMACSHA256 (,[Text.Encoding]::UTF8.GetBytes('your-WEBHOOK_SECRET'))
+$sig=-join ($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($body)) | % { $_.ToString('x2') })
+Invoke-WebRequest -UseBasicParsing -Method Post http://127.0.0.1:8000/webhooks/payments -Body $body -ContentType 'application/json' -Headers @{'X-Signature'=$sig}
 ```

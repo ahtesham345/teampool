@@ -12,6 +12,10 @@ defineProps({
     status: {
         type: String,
     },
+    profile: {
+        type: Object,
+        required: true,
+    },
 });
 </script>
 
@@ -34,6 +38,7 @@ defineProps({
                 >
                     <UpdateProfileInformationForm
                         :must-verify-email="mustVerifyEmail"
+                        :profile="profile"
                         :status="status"
                         class="max-w-xl"
                     />

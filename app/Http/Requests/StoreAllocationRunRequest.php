@@ -13,7 +13,6 @@ final class StoreAllocationRunRequest extends FormRequest
         return $this->user()?->can('admin') === true;
     }
 
-    /** Whether a reason is required (superseding) is decided by AllocationRunService. */
     public function rules(): array
     {
         return [

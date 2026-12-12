@@ -10,7 +10,6 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        // public/build is git-ignored: tests must pass from a fresh clone without `npm run build`.
         $this->withoutVite();
     }
 }

@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-/** Owned by App\Services\Allocation. Insert-only; created only via AllocationRunService. */
 class AllocationRun extends Model
 {
     use InsertOnly;

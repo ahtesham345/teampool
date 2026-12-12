@@ -16,11 +16,6 @@ final class WebhookService
 {
     public function __construct(private readonly ContributionService $contributions) {}
 
-    /**
-     * Store the event. The UNIQUE index on event_id is the idempotency gate.
-     *
-     * @return int|null the stored event's id, or null if this event id was already received
-     */
     public function record(PaymentWebhookData $data): ?int
     {
         $event = (new WebhookEvent)->forceFill([
@@ -42,10 +37,6 @@ final class WebhookService
         return $event->id;
     }
 
-    /**
-     * Apply a stored event exactly once. The claim (processed_at) and the status change
-     * commit together, so a failed attempt can be retried and a repeated job is a no-op.
-     */
     public function process(int $webhookEventId): void
     {
         DB::transaction(function () use ($webhookEventId): void {

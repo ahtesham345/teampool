@@ -7,7 +7,6 @@ namespace App\Models;
 use App\Models\Concerns\InsertOnly;
 use Illuminate\Database\Eloquent\Model;
 
-/** Owned by App\Services\Allocation. Insert-only. */
 class AllocationLine extends Model
 {
     use InsertOnly;

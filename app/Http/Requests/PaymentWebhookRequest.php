@@ -13,7 +13,6 @@ use Illuminate\Validation\Rule;
 
 final class PaymentWebhookRequest extends FormRequest
 {
-    /** The signature middleware is the authorization for this route. */
     public function authorize(): bool
     {
         return true;
@@ -42,7 +41,6 @@ final class PaymentWebhookRequest extends FormRequest
         );
     }
 
-    /** Always answer JSON (the provider does not send Accept headers); never echo input back. */
     protected function failedValidation(Validator $validator): void
     {
         throw new HttpResponseException(response()->json([

@@ -8,7 +8,6 @@ use App\Services\Payments\WebhookService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
-/** Carries only the stored event's id, so no payment data sits in the queue. */
 final class ProcessPaymentWebhook implements ShouldQueue
 {
     use Queueable;

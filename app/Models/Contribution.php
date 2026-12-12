@@ -9,10 +9,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Owned by App\Services\Payments. Status changes only through ContributionService,
- * so nothing here is mass assignable except the amount and reference at creation.
- */
 class Contribution extends Model
 {
     use HasFactory;

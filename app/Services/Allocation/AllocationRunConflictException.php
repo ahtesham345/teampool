@@ -7,7 +7,6 @@ namespace App\Services\Allocation;
 use Illuminate\Http\JsonResponse;
 use RuntimeException;
 
-/** Another run for the same pool was created concurrently. */
 final class AllocationRunConflictException extends RuntimeException
 {
     public function render(): JsonResponse

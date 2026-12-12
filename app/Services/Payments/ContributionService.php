@@ -11,11 +11,6 @@ use App\Services\Pools\PoolService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
-/**
- * Owns the contributions table. Status transitions are single conditional UPDATEs,
- * so two workers racing on the same contribution cannot both win:
- *   pending -> paid, pending|paid -> refunded. `refunded` is terminal.
- */
 final class ContributionService
 {
     public function __construct(private readonly PoolService $pools) {}
@@ -40,16 +35,11 @@ final class ContributionService
             return 'paid';
         }
 
-        // Lost the race or arrived late: never move a refunded contribution back to paid.
         return $contribution->refresh()->status === ContributionStatus::Refunded
             ? 'ignored_already_refunded'
             : 'already_paid';
     }
 
-    /**
-     * A refund is applied even when it arrives before the success event (or with a
-     * different amount): excluding money from an allocation is the safe direction.
-     */
     public function markRefunded(string $reference, int $amountCents): string
     {
         $contribution = Contribution::query()->where('reference', $reference)->first();
@@ -78,17 +68,12 @@ final class ContributionService
             ->sum('amount_cents');
     }
 
-    /**
-     * A fan's own settled (paid or refunded) contributions, newest first.
-     *
-     * @return list<FanContribution>
-     */
+    /** @return list<FanContribution> */
     public function forFan(int $userId): array
     {
         return $this->present($this->fanQuery($userId)->orderByDesc('created_at')->orderByDesc('id')->get());
     }
 
-    /** Scoped to the fan: another fan's reference behaves exactly like a missing one. */
     public function findForFan(int $userId, string $reference): ?FanContribution
     {
         return $this->present($this->fanQuery($userId)->where('reference', $reference)->get())[0] ?? null;

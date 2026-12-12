@@ -9,7 +9,7 @@ use App\Models\AllocationRun;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** Admin-only view of a run. @mixin AllocationRun */
+/** @mixin AllocationRun */
 final class AllocationRunResource extends JsonResource
 {
     public function toArray(Request $request): array

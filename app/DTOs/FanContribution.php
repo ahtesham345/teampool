@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\DTOs;
 
-/** The only contribution fields a fan's browser ever receives. */
 final readonly class FanContribution
 {
     public function __construct(

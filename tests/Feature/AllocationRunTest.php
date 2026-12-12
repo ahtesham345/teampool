@@ -33,13 +33,12 @@ it('allocates only paid contributions and stores a snapshot', function () {
     Contribution::factory()->for($this->pool)->paid()->create(['amount_cents' => 6000]);
     Contribution::factory()->for($this->pool)->paid()->create(['amount_cents' => 4001]);
     Contribution::factory()->for($this->pool)->refunded()->create(['amount_cents' => 500]);
-    Contribution::factory()->for($this->pool)->create(['amount_cents' => 700]); // pending
-    Contribution::factory()->paid()->create(['amount_cents' => 9999]);           // other pool
+    Contribution::factory()->for($this->pool)->create(['amount_cents' => 700]);
+    Contribution::factory()->paid()->create(['amount_cents' => 9999]);
 
     $run = runFor($this->pool, $this->admin);
 
     expect($run->total_cents)->toBe(10001)
-        // remainders: 10001*1 % 4 = 1, 10001*2 % 4 = 2, so the leftover cent goes to the weight-2 member
         ->and($run->lines->pluck('amount_cents')->all())->toBe([2500, 2500, 5001])
         ->and($run->lines->sum('amount_cents'))->toBe(10001)
         ->and($run->inputs['total_cents'])->toBe(10001)

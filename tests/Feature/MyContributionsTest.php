@@ -45,7 +45,7 @@ it('sends only the allowed keys to the page', function () {
     $this->actingAs($this->fan)->get('/my/contributions')
         ->assertInertia(fn (Assert $page) => $page
             ->where('auth.user', ['name' => $this->fan->name])
-            ->has('contributions.0', fn (Assert $row) => $row->hasAll(ALLOWED_KEYS)) // strict: no ->etc()
+            ->has('contributions.0', fn (Assert $row) => $row->hasAll(ALLOWED_KEYS))
             ->has('contributions.1', fn (Assert $row) => $row
                 ->where('reference', 'c_mine_paid')
                 ->where('amount_cents', 2500)

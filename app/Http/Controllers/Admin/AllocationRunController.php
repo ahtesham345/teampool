@@ -11,7 +11,6 @@ use App\Models\Pool;
 use App\Services\Allocation\AllocationRunService;
 use Illuminate\Http\JsonResponse;
 
-/** Routes are behind auth + can:admin. */
 final class AllocationRunController extends Controller
 {
     public function __construct(private readonly AllocationRunService $runs) {}

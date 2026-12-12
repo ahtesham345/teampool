@@ -7,11 +7,6 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Allocation runs and lines are insert-only. The models refuse updates/deletes, and
- * these triggers refuse them at the DB level too (covers query-builder writes, tinker, raw SQL).
- * Superseded status is derived (another run has supersedes_id = this id), so no row is ever updated.
- */
 return new class extends Migration
 {
     private const TABLES = ['allocation_runs', 'allocation_lines'];
@@ -21,13 +16,11 @@ return new class extends Migration
         Schema::create('allocation_runs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pool_id')->constrained()->restrictOnDelete();
-            // Linear history per pool: two concurrent runs cannot both become run N.
             $table->unsignedInteger('sequence');
-            // A run can be superseded at most once, so history never forks.
             $table->foreignId('supersedes_id')->nullable()->unique()->constrained('allocation_runs')->restrictOnDelete();
             $table->string('reason', 500)->nullable();
             $table->unsignedBigInteger('total_cents');
-            $table->json('inputs'); // snapshot: total + members with weights, enough to reproduce the run
+            $table->json('inputs');
             $table->foreignId('created_by')->constrained('users')->restrictOnDelete();
             $table->timestamp('created_at');
 
@@ -37,7 +30,7 @@ return new class extends Migration
         Schema::create('allocation_lines', function (Blueprint $table) {
             $table->id();
             $table->foreignId('allocation_run_id')->constrained()->restrictOnDelete();
-            $table->unsignedBigInteger('member_id'); // snapshot value, not a FK: members may change later
+            $table->unsignedBigInteger('member_id');
             $table->unsignedInteger('weight');
             $table->unsignedBigInteger('amount_cents');
 

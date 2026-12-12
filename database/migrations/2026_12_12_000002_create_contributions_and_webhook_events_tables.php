@@ -12,7 +12,6 @@ return new class extends Migration
     {
         Schema::create('contributions', function (Blueprint $table) {
             $table->id();
-            // Public id shared with the payment provider ("c_456"); never expose the numeric id.
             $table->string('reference', 64)->unique();
             $table->foreignId('pool_id')->constrained()->restrictOnDelete();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
@@ -26,10 +25,9 @@ return new class extends Migration
             $table->index(['user_id', 'created_at']);
         });
 
-        // Only the fields we act on are stored, never the full payload.
         Schema::create('webhook_events', function (Blueprint $table) {
             $table->id();
-            $table->string('event_id', 255)->unique(); // idempotency is enforced here
+            $table->string('event_id', 255)->unique();
             $table->string('type', 32);
             $table->string('contribution_reference', 64);
             $table->unsignedBigInteger('amount_cents');

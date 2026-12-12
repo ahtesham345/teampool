@@ -14,7 +14,6 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/** Owns allocation_runs and allocation_lines. */
 final class AllocationRunService
 {
     public function __construct(
@@ -23,10 +22,6 @@ final class AllocationRunService
         private readonly ContributionService $contributions,
     ) {}
 
-    /**
-     * Create the next run for a pool from its paid contributions. If a run already
-     * exists, the new one supersedes it and a reason is required.
-     */
     public function create(int $poolId, int $createdBy, ?string $reason): AllocationRun
     {
         $reason = $reason !== null && trim($reason) !== '' ? trim($reason) : null;
@@ -87,7 +82,7 @@ final class AllocationRunService
             ->first();
     }
 
-    /** @return Collection<int, AllocationRun> newest first */
+    /** @return Collection<int, AllocationRun> */
     public function history(int $poolId): Collection
     {
         return AllocationRun::query()

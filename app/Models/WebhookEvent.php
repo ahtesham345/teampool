@@ -7,7 +7,6 @@ namespace App\Models;
 use App\Enums\WebhookEventType;
 use Illuminate\Database\Eloquent\Model;
 
-/** Owned by App\Services\Payments. Created only via WebhookService::record(). */
 class WebhookEvent extends Model
 {
     protected $fillable = [];

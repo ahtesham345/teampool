@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Every query is scoped to the logged-in fan inside ContributionService. */
 final class MyContributionController extends Controller
 {
     public function __construct(private readonly ContributionService $contributions) {}

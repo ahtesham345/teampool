@@ -7,11 +7,8 @@ namespace App\Services\Allocation;
 final class AllocationService
 {
     /**
-     * Split $totalCents between members by weight (largest remainder method).
-     *
      * @param  array<int, array{id: int, weight?: int|null}>  $members
      * @return array<int, int> member id => cents
-     *
      * @throws InvalidAllocationException
      */
     public function allocate(int $totalCents, array $members): array

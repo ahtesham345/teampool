@@ -10,7 +10,6 @@ use App\Models\Pool;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-/** Fictional demo data. Every account's password is "password". */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -28,7 +27,7 @@ class DatabaseSeeder extends Seeder
 
         Contribution::factory()->for($pool)->for($fanA)->paid()->create(['reference' => 'c_demo_1', 'amount_cents' => 2500]);
         Contribution::factory()->for($pool)->for($fanA)->refunded()->create(['reference' => 'c_demo_2', 'amount_cents' => 1000]);
-        Contribution::factory()->for($pool)->for($fanA)->create(['reference' => 'c_demo_3', 'amount_cents' => 1500]); // pending: try the webhook
+        Contribution::factory()->for($pool)->for($fanA)->create(['reference' => 'c_demo_3', 'amount_cents' => 1500]);
         Contribution::factory()->for($pool)->for($fanB)->paid()->create(['reference' => 'c_demo_4', 'amount_cents' => 7501]);
     }
 }

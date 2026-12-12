@@ -51,12 +51,6 @@ it('gives the single cent to id 5 over id 9', function () {
 });
 
 it('gives leftover to the largest remainder, not just the lowest id', function () {
-    // total 10, weights 1,2,2 -> exact 2.0, 4.0, 4.0 (no leftover)
-    // total 10, weights 3,3,4 -> exact 3.0,3.0,4.0
-    // total 7, weights 1,1,1 -> 2,2,2 + 1 leftover to id 1
-    // total 5, weights 2,2,1 -> exact 2,2,1 ; use a case with distinct remainders:
-    // total 10, weights 1,1,1,7 (sum 10) is exact; use total 11:
-    // exact: 1.1, 1.1, 1.1, 7.7 -> floor 1,1,1,7 (=10), leftover 1 -> id 4 (rem .7)
     expect($this->service->allocate(11, m([1, 1, 1, 7])))
         ->toBe([1 => 1, 2 => 1, 3 => 1, 4 => 8]);
 });

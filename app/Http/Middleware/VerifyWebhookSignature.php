@@ -9,10 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Runs before the request is parsed or validated: X-Signature must equal
- * hex(HMAC-SHA256(raw_body, WEBHOOK_SECRET)), compared in constant time.
- */
 final class VerifyWebhookSignature
 {
     private const MAX_BODY_BYTES = 65536;
@@ -22,7 +18,6 @@ final class VerifyWebhookSignature
         $secret = config('services.payments.webhook_secret');
 
         if (! is_string($secret) || $secret === '') {
-            // Never fall back to an empty key: anyone could forge that signature.
             Log::error('WEBHOOK_SECRET is not configured.');
 
             return response()->json(['message' => 'Webhook not configured.'], 500);

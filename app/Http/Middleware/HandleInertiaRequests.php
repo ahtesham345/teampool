@@ -32,7 +32,6 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                // Explicit fields only: never ship the whole User model (email, flags) to every page.
                 'user' => $request->user() ? ['name' => $request->user()->name] : null,
             ],
         ];

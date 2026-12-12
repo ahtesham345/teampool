@@ -39,6 +39,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Dashboard
                                 </NavLink>
+                                <NavLink
+                                    :href="route('contributions.index')"
+                                    :active="route().current('contributions.*')"
+                                >
+                                    My contributions
+                                </NavLink>
                             </div>
                         </div>
 
@@ -146,6 +152,12 @@ const showingNavigationDropdown = ref(false);
                         >
                             Dashboard
                         </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('contributions.index')"
+                            :active="route().current('contributions.*')"
+                        >
+                            My contributions
+                        </ResponsiveNavLink>
                     </div>
 
                     <!-- Responsive Settings Options -->
@@ -157,9 +169,6 @@ const showingNavigationDropdown = ref(false);
                                 class="text-base font-medium text-gray-800"
                             >
                                 {{ $page.props.auth.user.name }}
-                            </div>
-                            <div class="text-sm font-medium text-gray-500">
-                                {{ $page.props.auth.user.email }}
                             </div>
                         </div>
 

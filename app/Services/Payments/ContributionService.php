@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Services\Payments;
 
+use App\DTOs\FanContribution;
 use App\Enums\ContributionStatus;
 use App\Models\Contribution;
+use App\Services\Pools\PoolService;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Owns the contributions table. Status transitions are single conditional UPDATEs,
@@ -14,6 +18,8 @@ use App\Models\Contribution;
  */
 final class ContributionService
 {
+    public function __construct(private readonly PoolService $pools) {}
+
     public function markPaid(string $reference, int $amountCents): string
     {
         $contribution = Contribution::query()->where('reference', $reference)->first();
@@ -70,5 +76,47 @@ final class ContributionService
             ->where('pool_id', $poolId)
             ->where('status', ContributionStatus::Paid)
             ->sum('amount_cents');
+    }
+
+    /**
+     * A fan's own settled (paid or refunded) contributions, newest first.
+     *
+     * @return list<FanContribution>
+     */
+    public function forFan(int $userId): array
+    {
+        return $this->present($this->fanQuery($userId)->orderByDesc('created_at')->orderByDesc('id')->get());
+    }
+
+    /** Scoped to the fan: another fan's reference behaves exactly like a missing one. */
+    public function findForFan(int $userId, string $reference): ?FanContribution
+    {
+        return $this->present($this->fanQuery($userId)->where('reference', $reference)->get())[0] ?? null;
+    }
+
+    /** @return Builder<Contribution> */
+    private function fanQuery(int $userId): Builder
+    {
+        return Contribution::query()
+            ->where('user_id', $userId)
+            ->whereIn('status', [ContributionStatus::Paid, ContributionStatus::Refunded])
+            ->select(['id', 'reference', 'pool_id', 'amount_cents', 'status', 'created_at']);
+    }
+
+    /**
+     * @param  Collection<int, Contribution>  $rows
+     * @return list<FanContribution>
+     */
+    private function present(Collection $rows): array
+    {
+        $poolNames = $this->pools->namesByIds($rows->pluck('pool_id')->unique()->values()->all());
+
+        return $rows->map(static fn (Contribution $c): FanContribution => new FanContribution(
+            reference: $c->reference,
+            amountCents: $c->amount_cents,
+            date: $c->created_at->toDateString(),
+            status: $c->status->value,
+            poolName: $poolNames[$c->pool_id] ?? '',
+        ))->values()->all();
     }
 }

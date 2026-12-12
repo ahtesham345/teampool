@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AllocationRunController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/pools/{pool}/allocation-runs', [AllocationRunController::class, 'index'])->name('allocation-runs.index');
+    Route::post('/pools/{pool}/allocation-runs', [AllocationRunController::class, 'store'])->name('allocation-runs.store');
 });
 
 require __DIR__.'/auth.php';
